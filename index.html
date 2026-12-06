@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#110d1b">
+  <title>Akeno — tu asistente creativa</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Akeno, inicio">
+        <span class="brand-mark">A</span>
+        <span class="brand-copy"><strong>AKENO</strong><small>ASISTENTE PERSONAL</small></span>
+      </a>
+
+      <div class="sidebar-label">TU ESPACIO</div>
+      <nav class="navigation" aria-label="Herramientas">
+        <button class="nav-item active" data-view="chat"><span class="nav-icon">✳</span> Conversación</button>
+        <button class="nav-item" data-view="research"><span class="nav-icon">⌕</span> Investigar la web</button>
+        <button class="nav-item" data-view="youtube"><span class="nav-icon">▷</span> Resumir YouTube</button>
+        <button class="nav-item" data-view="create"><span class="nav-icon">✎</span> Crear contenido</button>
+      </nav>
+
+      <div class="sidebar-note">
+        <span class="online-dot"></span>
+        <span><strong>Privada por diseño</strong><small>Tu modelo corre en Ollama</small></span>
+      </div>
+      <div class="sidebar-footer">Hecha para pensar y crear.<br><span>Siempre con honestidad.</span></div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="breadcrumb"><span>AKENO</span><i>/</i><strong id="section-name">Conversación</strong></div>
+        <div class="status-pill" id="status-pill"><span class="status-led"></span><span id="status-label">Revisando Ollama…</span></div>
+      </header>
+
+      <section class="view active" id="view-chat" aria-labelledby="chat-title">
+        <div class="welcome" id="welcome">
+          <div class="eyebrow"><span class="eyebrow-line"></span> A TU LADO, EN CADA IDEA</div>
+          <h1 id="chat-title">Buenas. ¿Qué creamos <em>hoy?</em></h1>
+          <p class="welcome-copy">Soy Akeno, tu compañera para investigar, ordenar ideas y convertirlas en algo concreto.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Ayúdame a organizar una semana productiva sin saturarme."><span>01</span> Organizar mis ideas</button>
+            <button class="suggestion" data-prompt="Explícame un tema complejo con un ejemplo sencillo."><span>02</span> Entender algo nuevo</button>
+            <button class="suggestion" data-prompt="Dame ideas para una presentación que enganche a mi audiencia."><span>03</span> Preparar una presentación</button>
+          </div>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite"></div>
+        <form class="composer" id="chat-form">
+          <label class="sr-only" for="chat-input">Escribe tu mensaje</label>
+          <textarea id="chat-input" rows="1" maxlength="12000" placeholder="Cuéntame qué tienes en mente…" required></textarea>
+          <div class="composer-bottom"><span>Tu conversación se procesa en el modelo local.</span><button class="send-button" type="submit" aria-label="Enviar mensaje">↑</button></div>
+        </form>
+      </section>
+
+      <section class="view tool-view" id="view-research" aria-labelledby="research-title">
+        <div class="tool-heading"><div class="eyebrow"><span class="eyebrow-line"></span> EXPLORA CON CONTEXTO</div><h1 id="research-title">Investigar la <em>web.</em></h1><p>Busco referencias públicas, las comparo y te resumo lo que respaldan. Siempre verás los enlaces originales.</p></div>
+        <form class="tool-form" id="research-form"><label for="research-input">¿Qué quieres investigar?</label><div class="input-row"><input id="research-input" maxlength="500" placeholder="Ej. avances recientes en baterías de sodio" required><button class="primary-button" type="submit">Investigar <span>↗</span></button></div><small>La consulta se envía al buscador para obtener resultados; Akeno solo afirma lo que permiten respaldar sus fragmentos.</small></form>
+        <div class="result-panel" id="research-result" hidden></div>
+      </section>
+
+      <section class="view tool-view" id="view-youtube" aria-labelledby="youtube-title">
+        <div class="tool-heading"><div class="eyebrow"><span class="eyebrow-line"></span> LO IMPORTANTE, SIN RUIDO</div><h1 id="youtube-title">Un video. Sus ideas <em>clave.</em></h1><p>Pega el enlace de YouTube y resumiré sus subtítulos públicos. No adivino lo que el video dice si no hay transcripción.</p></div>
+        <form class="tool-form" id="youtube-form"><label for="youtube-input">Enlace del video</label><div class="input-row"><input id="youtube-input" type="url" placeholder="https://www.youtube.com/watch?v=…" required><button class="primary-button" type="submit">Resumir <span>↗</span></button></div><small>Los videos sin subtítulos accesibles no se pueden resumir automáticamente.</small></form>
+        <div class="result-panel" id="youtube-result" hidden></div>
+      </section>
+
+      <section class="view tool-view" id="view-create" aria-labelledby="create-title">
+        <div class="tool-heading"><div class="eyebrow"><span class="eyebrow-line"></span> DE LA IDEA AL PRIMER BORRADOR</div><h1 id="create-title">Vamos a <em>crear.</em></h1><p>Prepara una presentación, documento, guion de video o concepto visual listo para llevar más lejos.</p></div>
+        <form class="tool-form" id="create-form">
+          <label for="create-kind">¿Qué necesitas?</label>
+          <select id="create-kind">
+            <option value="presentacion">Presentación — diapositivas descargables</option>
+            <option value="documento">Documento — Markdown editable</option>
+            <option value="guion">Guion de video — escenas y narración</option>
+            <option value="imagen">Concepto visual — brief y SVG sencillo</option>
+          </select>
+          <label for="create-input">Describe tu idea</label>
+          <textarea id="create-input" rows="4" maxlength="4000" placeholder="Tema, público, tono y cualquier detalle importante…" required></textarea>
+          <div class="create-bottom"><span id="creation-note">Exportaré una presentación HTML que puedes abrir en el navegador.</span><button class="primary-button" type="submit">Crear borrador <span>↗</span></button></div>
+        </form>
+        <div class="result-panel creation-result" id="create-result" hidden>
+          <div class="result-actions"><span class="result-kicker">BORRADOR DE AKENO</span><div><button class="quiet-button" id="preview-button" type="button" hidden>Vista previa</button><button class="quiet-button" id="download-button" type="button">Descargar</button><button class="quiet-button" id="video-button" type="button" hidden>Exportar video .webm</button></div></div>
+          <pre class="artifact-content" id="create-output"></pre>
+        </div>
+      </section>
+
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    </main>
+  </div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
